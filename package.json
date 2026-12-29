@@ -1,0 +1,14 @@
+{
+  "name": "dream-home-generator",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=iife --target=es2022 --legal-comments=eof --outfile=js/app.js"
+  },
+  "devDependencies": {
+    "bootstrap": "5.3",
+    "esbuild": "^0.28.2",
+    "three": "^0.170.0"
+  }
+}

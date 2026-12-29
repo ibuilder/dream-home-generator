@@ -1,339 +1,80 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dream Home Generator</title>
-  <!-- Bootstrap CSS -->
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Font Awesome for icons -->
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-  <!-- Three.js -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.156.1/three.min.js"></script>
-  <!-- OrbitControls for Three.js -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/examples/js/controls/OrbitControls.min.js"></script>
-  <!-- Custom CSS -->
-  <link href="css/styles.css" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dream Home Generator</title>
+<link rel="stylesheet" href="css/bootstrap.min.css">
+<link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <div class="container mt-4">
-    <h1 class="text-center mb-4">Dream Home Generator</h1>
-    
-    <div class="row">
-      <div class="col-md-4">
-        <div class="card mb-4">
-          <div class="card-header bg-primary text-white">
-            <h4 class="mb-0">Home Specifications</h4>
-          </div>
-          <div class="card-body">
-            <form id="home-specs-form">
-              <!-- Basic Information -->
-              <div class="mb-3">
-                <label for="square-footage" class="form-label">Square Footage</label>
-                <div class="input-group">
-                  <input type="number" class="form-control" id="square-footage" min="500" max="10000" step="100" value="2000">
-                  <span class="input-group-text">sq ft</span>
-                </div>
-              </div>
-              
-              <div class="mb-3">
-                <label for="home-type" class="form-label">Home Type</label>
-                <select class="form-select" id="home-type">
-                  <option value="ranch">Ranch</option>
-                  <option value="colonial" selected>Colonial</option>
-                  <option value="craftsman">Craftsman</option>
-                  <option value="modern">Modern</option>
-                  <option value="mediterranean">Mediterranean</option>
-                </select>
-              </div>
-              
-              <div class="mb-3">
-                <label for="stories" class="form-label">Number of Stories</label>
-                <select class="form-select" id="stories">
-                  <option value="1">1</option>
-                  <option value="2" selected>2</option>
-                  <option value="3">3</option>
-                </select>
-              </div>
-              
-              <div class="mb-3">
-                <label for="bedrooms" class="form-label">Bedrooms</label>
-                <select class="form-select" id="bedrooms">
-                  <option value="1">1</option>
-                  <option value="2">2</option>
-                  <option value="3" selected>3</option>
-                  <option value="4">4</option>
-                  <option value="5">5</option>
-                  <option value="6">6+</option>
-                </select>
-              </div>
-              
-              <div class="mb-3">
-                <label for="bathrooms" class="form-label">Bathrooms</label>
-                <select class="form-select" id="bathrooms">
-                  <option value="1">1</option>
-                  <option value="1.5">1.5</option>
-                  <option value="2" selected>2</option>
-                  <option value="2.5">2.5</option>
-                  <option value="3">3</option>
-                  <option value="3.5">3.5</option>
-                  <option value="4+">4+</option>
-                </select>
-              </div>
-            </form>
-          </div>
-        </div>
-        
-        <div class="card mb-4">
-          <div class="card-header bg-success text-white">
-            <h4 class="mb-0">Features & Finishes</h4>
-          </div>
-          <div class="card-body">
-            <form id="features-form">
-              <div class="mb-3">
-                <label class="form-label">Additional Rooms</label>
-                <div class="form-check">
-                  <input class="form-check-input" type="checkbox" id="office" checked>
-                  <label class="form-check-label" for="office">Home Office</label>
-                </div>
-                <div class="form-check">
-                  <input class="form-check-input" type="checkbox" id="basement">
-                  <label class="form-check-label" for="basement">Basement</label>
-                </div>
-                <div class="form-check">
-                  <input class="form-check-input" type="checkbox" id="game-room">
-                  <label class="form-check-label" for="game-room">Game Room</label>
-                </div>
-                <div class="form-check">
-                  <input class="form-check-input" type="checkbox" id="theater">
-                  <label class="form-check-label" for="theater">Home Theater</label>
-                </div>
-              </div>
-              
-              <div class="mb-3">
-                <label class="form-label">Outdoor Features</label>
-                <div class="form-check">
-                  <input class="form-check-input" type="checkbox" id="patio" checked>
-                  <label class="form-check-label" for="patio">Patio</label>
-                </div>
-                <div class="form-check">
-                  <input class="form-check-input" type="checkbox" id="deck">
-                  <label class="form-check-label" for="deck">Deck</label>
-                </div>
-                <div class="form-check">
-                  <input class="form-check-input" type="checkbox" id="pool">
-                  <label class="form-check-label" for="pool">Swimming Pool</label>
-                </div>
-              </div>
-              
-              <div class="mb-3">
-                <label for="flooring" class="form-label">Main Flooring Type</label>
-                <select class="form-select" id="flooring">
-                  <option value="hardwood" selected>Hardwood</option>
-                  <option value="tile">Tile</option>
-                  <option value="carpet">Carpet</option>
-                  <option value="laminate">Laminate</option>
-                  <option value="vinyl">Vinyl</option>
-                </select>
-              </div>
-              
-              <div class="mb-3">
-                <label for="countertops" class="form-label">Kitchen Countertops</label>
-                <select class="form-select" id="countertops">
-                  <option value="granite" selected>Granite</option>
-                  <option value="quartz">Quartz</option>
-                  <option value="marble">Marble</option>
-                  <option value="butcher-block">Butcher Block</option>
-                  <option value="concrete">Concrete</option>
-                </select>
-              </div>
-            </form>
-          </div>
-        </div>
-      </div>
-      
-      <div class="col-md-4">
-        <div class="card mb-4">
-          <div class="card-header bg-info text-white">
-            <h4 class="mb-0">Utilities & Systems</h4>
-          </div>
-          <div class="card-body">
-            <form id="utilities-form">
-              <div class="mb-3">
-                <label for="electrical" class="form-label">Electrical Service</label>
-                <select class="form-select" id="electrical">
-                  <option value="100">100 Amp</option>
-                  <option value="150">150 Amp</option>
-                  <option value="200" selected>200 Amp</option>
-                  <option value="400">400 Amp</option>
-                </select>
-              </div>
-              
-              <div class="mb-3">
-                <label for="water-heater" class="form-label">Water Heater Type</label>
-                <select class="form-select" id="water-heater">
-                  <option value="tank" selected>Traditional Tank</option>
-                  <option value="tankless">Tankless</option>
-                  <option value="heat-pump">Heat Pump</option>
-                  <option value="solar">Solar</option>
-                </select>
-              </div>
-              
-              <div class="mb-3">
-                <label for="hvac" class="form-label">HVAC System</label>
-                <select class="form-select" id="hvac">
-                  <option value="central" selected>Central Air</option>
-                  <option value="heat-pump">Heat Pump</option>
-                  <option value="mini-split">Mini-Split</option>
-                  <option value="radiant">Radiant Floor Heating</option>
-                </select>
-              </div>
-              
-              <div class="mb-3">
-                <label for="garage" class="form-label">Garage Size</label>
-                <select class="form-select" id="garage">
-                  <option value="0">No Garage</option>
-                  <option value="1">1-Car</option>
-                  <option value="2" selected>2-Car</option>
-                  <option value="3">3-Car</option>
-                  <option value="4+">4+ Car</option>
-                </select>
-              </div>
-              
-              <div class="mb-3">
-                <label class="form-label">Smart Home Features</label>
-                <div class="form-check">
-                  <input class="form-check-input" type="checkbox" id="smart-thermostat" checked>
-                  <label class="form-check-label" for="smart-thermostat">Smart Thermostat</label>
-                </div>
-                <div class="form-check">
-                  <input class="form-check-input" type="checkbox" id="smart-lighting" checked>
-                  <label class="form-check-label" for="smart-lighting">Smart Lighting</label>
-                </div>
-                <div class="form-check">
-                  <input class="form-check-input" type="checkbox" id="security-system">
-                  <label class="form-check-label" for="security-system">Security System</label>
-                </div>
-              </div>
-            </form>
-          </div>
-        </div>
-      
-        <div class="card mb-4">
-          <div class="card-header bg-warning text-dark">
-            <h4 class="mb-0">Appearance & Style</h4>
-          </div>
-          <div class="card-body">
-            <form id="style-form">
-              <div class="mb-3">
-                <label for="exterior" class="form-label">Exterior Material</label>
-                <select class="form-select" id="exterior">
-                  <option value="brick">Brick</option>
-                  <option value="vinyl" selected>Vinyl Siding</option>
-                  <option value="wood">Wood Siding</option>
-                  <option value="stucco">Stucco</option>
-                  <option value="stone">Stone</option>
-                </select>
-              </div>
-              
-              <div class="mb-3">
-                <label for="roof" class="form-label">Roof Type</label>
-                <select class="form-select" id="roof">
-                  <option value="asphalt" selected>Asphalt Shingles</option>
-                  <option value="metal">Metal</option>
-                  <option value="tile">Tile</option>
-                  <option value="slate">Slate</option>
-                  <option value="flat">Flat/Modern</option>
-                </select>
-              </div>
-              
-              <div class="mb-3">
-                <label for="ceiling-height" class="form-label">Ceiling Height</label>
-                <select class="form-select" id="ceiling-height">
-                  <option value="8">8 feet</option>
-                  <option value="9" selected>9 feet</option>
-                  <option value="10">10 feet</option>
-                  <option value="12+">12+ feet</option>
-                </select>
-              </div>
-              
-              <div class="mb-3">
-                <label for="windows" class="form-label">Window Style</label>
-                <select class="form-select" id="windows">
-                  <option value="single-hung">Single-Hung</option>
-                  <option value="double-hung" selected>Double-Hung</option>
-                  <option value="casement">Casement</option>
-                  <option value="picture">Picture</option>
-                  <option value="bay">Bay Windows</option>
-                </select>
-              </div>
-            </form>
-          </div>
-        </div>
-        
-        <div class="d-grid">
-          <button type="button" id="generate-btn" class="btn btn-primary btn-lg">Generate Dream Home</button>
-        </div>
-      </div>
-      
-      <div class="col-md-4">
-        <div class="card mb-4">
-          <div class="card-header bg-dark text-white">
-            <h4 class="mb-0">Model Controls</h4>
-          </div>
-          <div class="card-body">
-            <div class="d-grid gap-2">
-              <button class="btn btn-outline-primary" id="toggle-measurement"><i class="fas fa-ruler"></i> Measurement Tool</button>
-              <button class="btn btn-outline-info" id="toggle-markup"><i class="fas fa-comment-alt"></i> Markup Tool</button>
-              <button class="btn btn-outline-success" id="export-ifc"><i class="fas fa-file-export"></i> Export IFC</button>
-              <button class="btn btn-outline-warning" id="export-blender"><i class="fas fa-cube"></i> Export for Blender</button>
-              <button class="btn btn-outline-secondary" id="reset-view"><i class="fas fa-sync"></i> Reset View</button>
-            </div>
-          </div>
-        </div>
-        
-        <div class="card">
-          <div class="card-header bg-dark text-white">
-            <h4 class="mb-0">3D Viewer</h4>
-          </div>
-          <div class="card-body p-0">
-            <div id="viewer-container">
-              <div class="tool-panel">
-                <div class="btn-group btn-group-sm" role="group">
-                  <button class="btn btn-light" id="view-mode-toggle"><i class="fas fa-cube"></i> 3D View</button>
-                  <button class="btn btn-light" id="floor-plan-toggle"><i class="fas fa-th-large"></i> Floor Plan</button>
-                </div>
-              </div>
-              <div class="measurement-info d-none">
-                <div>Distance: <span id="measurement-value">0.00</span> ft</div>
-              </div>
-              <!-- Loading overlay -->
-              <div class="loading-overlay d-none" id="loading-overlay">
-                <div class="progress-container">
-                  <h5>Generating Your Dream Home...</h5>
-                  <div class="progress mb-3">
-                    <div class="progress-bar progress-bar-striped progress-bar-animated" id="generation-progress" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
-                  </div>
-                  <p id="generation-status">Initializing...</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+<main class="app">
+<section class="stage" aria-label="Model">
+  <div class="bar">
+    <div class="seg" role="group" aria-label="View"><button type="button" data-mode="orbit">3D</button><button type="button" data-mode="plan">2D plan</button><button type="button" data-mode="walk">Walk</button><button type="button" data-mode="sheets" hidden>Drawings</button></div>
+    <div class="seg" id="tools" role="group" aria-label="Tools"><button type="button" data-tool="measure">Measure</button><button type="button" data-tool="note">Note</button><button type="button" data-tool="walls">Move walls</button></div>
+    <select id="level" class="form-select form-select-sm" aria-label="Level"></select>
+    <select id="room" class="form-select form-select-sm" aria-label="Go to a room"></select>
+    <button type="button" id="reset" class="btn btn-sm btn-outline-dark">Reset view</button>
   </div>
-
-  <!-- Bootstrap, Popper, and jQuery -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.11.6/umd/popper.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.min.js"></script>
-
-  <!-- Custom JavaScript -->
-  <script src="js/viewer.js"></script>
-  <script src="js/house-builder.js"></script>
-  <script src="js/measurement.js"></script>
-  <script src="js/exporters.js"></script>
-  <script src="js/main.js"></script>
+  <div id="viewer"><svg id="plan2d" hidden aria-label="2D floor plan"></svg><div id="overlay"></div>
+    <button type="button" id="mini" aria-label="Open the 2D plan"><svg></svg></button>
+    <div id="sheetview" hidden><svg viewBox="0 0 36 24" aria-label="Drawing sheet"></svg></div><p id="hint" aria-live="polite"></p>
+    <div id="pad" hidden><button type="button" data-move="f:1" aria-label="Walk forward">▲</button><button type="button" data-move="s:-1" aria-label="Step left">◀</button><button type="button" data-move="f:-1" aria-label="Walk back">▼</button><button type="button" data-move="s:1" aria-label="Step right">▶</button></div>
+  </div>
+</section>
+<aside class="panel">
+  <header><h1>Dream Home Generator</h1><p id="summary" class="text-secondary small"></p><ol class="steps" aria-label="Steps"><li><button type="button" data-go="0" aria-label="Step 1: Home"><span>1</span><em>Home</em></button></li><li><button type="button" data-go="1" aria-label="Step 2: Amenities"><span>2</span><em>Amenities</em></button></li><li><button type="button" data-go="2" aria-label="Step 3: Layout"><span>3</span><em>Layout</em></button></li><li><button type="button" data-go="3" aria-label="Step 4: Site"><span>4</span><em>Site</em></button></li><li><button type="button" data-go="4" aria-label="Step 5: Facade"><span>5</span><em>Facade</em></button></li><li><button type="button" data-go="5" aria-label="Step 6: Interior"><span>6</span><em>Interior</em></button></li><li><button type="button" data-go="6" aria-label="Step 7: Budget"><span>7</span><em>Budget</em></button></li><li><button type="button" data-go="7" aria-label="Step 8: Finalize"><span>8</span><em>Finalize</em></button></li></ol></header>
+  <div class="body"><div id="problem" class="alert alert-warning" role="alert" hidden></div>
+  <form id="brief" novalidate>
+<section data-step="0" aria-label="Home"><h2 tabindex="-1">Home</h2><div class="mb-3"><label class="form-label" for="sqft">Square footage</label><div class="input-group"><input class="form-control" type="number" id="sqft" name="sqft" min="500" max="12000" step="50" value="2400" inputmode="numeric" required><span class="input-group-text">sq ft</span></div><div class="form-text">Living area. Basement and garage are extra.</div></div><div class="row g-3"><div class="col-6"><div class="mb-3"><label class="form-label" for="homeType">Home type</label><select class="form-select" id="homeType" name="homeType"><option value="colonial" selected>Colonial</option><option value="craftsman">Craftsman</option><option value="ranch">Ranch</option><option value="modern">Modern</option><option value="mediterranean">Mediterranean</option></select></div></div><div class="col-6"><div class="mb-3"><label class="form-label" for="stories">Stories</label><select class="form-select" id="stories" name="stories"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></div></div></div>
+<div class="row g-3"><div class="col-6"><div class="mb-3"><label class="form-label" for="bedrooms">Bedrooms</label><select class="form-select" id="bedrooms" name="bedrooms"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div></div><div class="col-6"><div class="mb-3"><label class="form-label" for="bathrooms">Bathrooms</label><select class="form-select" id="bathrooms" name="bathrooms"><option value="1">1</option><option value="1.5">1.5</option><option value="2">2</option><option value="2.5" selected>2.5</option><option value="3">3</option><option value="3.5">3.5</option><option value="4">4</option></select></div></div></div>
+<div class="mb-3"><label class="form-label" for="ceiling">Ceiling height</label><select class="form-select" id="ceiling" name="ceiling"><option value="8">8 ft</option><option value="9" selected>9 ft</option><option value="10">10 ft</option><option value="12">12 ft</option></select></div></section>
+<section data-step="1" aria-label="Amenities" hidden><h2 tabindex="-1">Amenities</h2><p class="small text-secondary">The amount beside each option is what it adds to the estimate.</p><fieldset class="mb-3"><legend class="form-label fw-semibold">Rooms</legend><div class="form-check amen"><input class="form-check-input" type="checkbox" id="basement" name="basement"><label class="form-check-label" for="basement">Finished basement</label><span class="cost" data-cost="basement"></span></div>
+<div class="form-check amen"><input class="form-check-input" type="checkbox" id="office" name="office" checked><label class="form-check-label" for="office">Home office</label><span class="cost" data-cost="office"></span></div>
+<div class="form-check amen"><input class="form-check-input" type="checkbox" id="gameRoom" name="gameRoom"><label class="form-check-label" for="gameRoom">Game room</label><span class="cost" data-cost="gameRoom"></span></div>
+<div class="form-check amen"><input class="form-check-input" type="checkbox" id="theater" name="theater"><label class="form-check-label" for="theater">Home theater</label><span class="cost" data-cost="theater"></span></div>
+</fieldset>
+<fieldset class="mb-3"><legend class="form-label fw-semibold">Outdoors</legend><div class="form-check amen"><input class="form-check-input" type="checkbox" id="patio" name="patio" checked><label class="form-check-label" for="patio">Patio</label><span class="cost" data-cost="patio"></span></div>
+<div class="form-check amen"><input class="form-check-input" type="checkbox" id="deck" name="deck"><label class="form-check-label" for="deck">Deck</label><span class="cost" data-cost="deck"></span></div>
+<div class="form-check amen"><input class="form-check-input" type="checkbox" id="pool" name="pool"><label class="form-check-label" for="pool">Swimming pool</label><span class="cost" data-cost="pool"></span></div>
+</fieldset>
+<div class="mb-3"><label class="form-label" for="garage">Garage <span class="cost" data-cost="garage"></span></label><select class="form-select" id="garage" name="garage"><option value="0">None</option><option value="1">1 car</option><option value="2" selected>2 cars</option><option value="3">3 cars</option><option value="4">4 cars</option></select></div><fieldset class="mb-3"><legend class="form-label fw-semibold">Smart home</legend><div class="form-check amen"><input class="form-check-input" type="checkbox" id="smartThermostat" name="smartThermostat" checked><label class="form-check-label" for="smartThermostat">Smart thermostat</label><span class="cost" data-cost="smartThermostat"></span></div>
+<div class="form-check amen"><input class="form-check-input" type="checkbox" id="smartLighting" name="smartLighting"><label class="form-check-label" for="smartLighting">Smart lighting</label><span class="cost" data-cost="smartLighting"></span></div>
+<div class="form-check amen"><input class="form-check-input" type="checkbox" id="security" name="security"><label class="form-check-label" for="security">Security system</label><span class="cost" data-cost="security"></span></div>
+</fieldset>
+</section>
+<section data-step="2" aria-label="Layout" hidden><h2 tabindex="-1">Layout</h2><div id="layouts" role="radiogroup" aria-label="Floor plan"></div><div class="mb-3"><label class="form-label" for="shape">House shape</label><select class="form-select" id="shape" name="shape"><option value="balanced">Balanced</option><option value="wide">Wide and shallow</option><option value="compact">Compact, closer to square</option></select></div><div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="mirror" name="mirror"><label class="form-check-label" for="mirror">Flip left to right</label></div><input type="hidden" name="layout" value="classic"><div class="d-flex gap-2 mb-2"><button type="button" class="btn btn-outline-dark" id="resize">Resize rooms</button><button type="button" class="btn btn-outline-secondary" id="walls-reset" hidden>Undo wall changes</button></div><p class="form-text">Drag the handles on the 2D plan to move walls. Total square footage stays the same.</p></section>
+<section data-step="3" aria-label="Site" hidden><h2 tabindex="-1">Site</h2><p class="small text-secondary">Optional. Enter the lot in feet to check setbacks. Take the numbers from your survey and zoning office.</p><div class="row g-3"><div class="col-6 mb-3"><label class="form-label" for="lotW">Lot width</label><input class="form-control" type="number" id="lotW" name="lotW" value="" placeholder="For example 100" step="any" inputmode="decimal" min="0"></div><div class="col-6 mb-3"><label class="form-label" for="lotD">Lot depth</label><input class="form-control" type="number" id="lotD" name="lotD" value="" placeholder="For example 150" step="any" inputmode="decimal" min="0"></div></div><div class="row g-3"><div class="col-6 mb-3"><label class="form-label" for="setF">Front setback</label><input class="form-control" type="number" id="setF" name="setF" value="25" placeholder="" step="any" inputmode="decimal" min="0"></div><div class="col-6 mb-3"><label class="form-label" for="setR">Rear setback</label><input class="form-control" type="number" id="setR" name="setR" value="25" placeholder="" step="any" inputmode="decimal" min="0"></div><div class="col-6 mb-3"><label class="form-label" for="setS">Side setbacks</label><input class="form-control" type="number" id="setS" name="setS" value="10" placeholder="" step="any" inputmode="decimal" min="0"></div><div class="col-6 mb-3"><label class="form-label" for="cover">Max lot coverage %</label><input class="form-control" type="number" id="cover" name="cover" value="" placeholder="Optional" step="any" inputmode="decimal" min="0" max="100"></div></div><p class="form-text">The setbacks start as examples, not your local rules.</p><div id="sitebox" hidden><svg id="site" aria-label="Site plan. Drag the house to move it on the lot."></svg><p class="form-text">Drag the house to place it.</p><div class="row g-3"><div class="col-6 mb-3"><label class="form-label" for="dist">House to front line</label><input class="form-control" type="number" id="dist" name="dist" value="" placeholder="Automatic" step="any" inputmode="decimal" min="0"></div><div class="col-6 mb-3"><label class="form-label" for="shift">Shift right of centre</label><input class="form-control" type="number" id="shift" name="shift" value="0" placeholder="" step="any" inputmode="decimal" ></div></div><div id="zoning" aria-live="polite"></div></div></section>
+<section data-step="4" aria-label="Facade" hidden><h2 tabindex="-1">Facade</h2><p class="form-text mb-1">Start from a look, then change anything below.</p><div id="looks" class="d-flex flex-wrap gap-1 mb-3"></div><h3>Walls and roof</h3><div class="row g-3"><div class="col-6"><div class="mb-3"><label class="form-label" for="exterior">Main material</label><select class="form-select" id="exterior" name="exterior"><option value="brick" selected>Brick</option><option value="vinyl">Vinyl siding</option><option value="wood">Wood siding</option><option value="stucco">Stucco</option><option value="stone">Stone</option></select></div></div><div class="col-6"><div class="mb-3"><label class="form-label" for="sidingColor">Color</label><select class="form-select" id="sidingColor" name="sidingColor"><option value="default" selected>Natural</option><option value="white">White</option><option value="cream">Cream</option><option value="grey">Grey</option><option value="sage">Sage</option><option value="blue">Slate blue</option><option value="navy">Navy</option><option value="charcoal">Charcoal</option><option value="black">Black</option><option value="green">Forest green</option><option value="red">Barn red</option></select></div></div></div>
+<div class="row g-3"><div class="col-6"><div class="mb-3"><label class="form-label" for="accent">Second material</label><select class="form-select" id="accent" name="accent"><option value="none" selected>None</option><option value="base">Base course</option><option value="first">First floor front</option><option value="front">Whole front</option></select></div></div><div class="col-6"><div class="mb-3"><label class="form-label" for="accentMat">Second type</label><select class="form-select" id="accentMat" name="accentMat"><option value="stone" selected>Stone</option><option value="brick">Brick</option><option value="wood">Wood siding</option><option value="stucco">Stucco</option><option value="vinyl">Vinyl siding</option></select></div></div></div>
+<div class="row g-3"><div class="col-6"><div class="mb-3"><label class="form-label" for="roof">Roof</label><select class="form-select" id="roof" name="roof"><option value="asphalt" selected>Asphalt shingles</option><option value="metal">Metal</option><option value="tile">Tile</option><option value="slate">Slate</option><option value="flat">Flat</option></select></div></div><div class="col-6"><div class="mb-3"><label class="form-label" for="dormers">Dormers</label><select class="form-select" id="dormers" name="dormers"><option value="0" selected>None</option><option value="2">2</option><option value="3">3</option></select></div></div></div>
+<div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="trim" name="trim" checked><label class="form-check-label" for="trim">White trim boards and window casings</label></div>
+<h3>Windows, shutters and door</h3><div class="row g-3"><div class="col-6"><div class="mb-3"><label class="form-label" for="windows">Windows</label><select class="form-select" id="windows" name="windows"><option value="double-hung" selected>Double-hung</option><option value="single-hung">Single-hung</option><option value="casement">Casement</option><option value="picture">Picture</option><option value="bay">Bay</option></select></div></div><div class="col-6"><div class="mb-3"><label class="form-label" for="doorColor">Front door</label><select class="form-select" id="doorColor" name="doorColor"><option value="white">White</option><option value="cream">Cream</option><option value="grey">Grey</option><option value="sage">Sage</option><option value="blue">Slate blue</option><option value="navy">Navy</option><option value="charcoal">Charcoal</option><option value="black">Black</option><option value="green" selected>Forest green</option><option value="red">Barn red</option><option value="natural">Stained wood</option></select></div></div></div>
+<div class="row g-3"><div class="col-6"><div class="mb-3"><label class="form-label" for="shutters">Shutters</label><select class="form-select" id="shutters" name="shutters"><option value="none">None</option><option value="louver" selected>Louvered</option><option value="panel">Raised panel</option><option value="board">Board and batten</option></select></div></div><div class="col-6"><div class="mb-3"><label class="form-label" for="shutterColor">Shutter color</label><select class="form-select" id="shutterColor" name="shutterColor"><option value="white">White</option><option value="cream">Cream</option><option value="grey">Grey</option><option value="sage">Sage</option><option value="blue">Slate blue</option><option value="navy">Navy</option><option value="charcoal">Charcoal</option><option value="black" selected>Black</option><option value="green">Forest green</option><option value="red">Barn red</option><option value="natural">Stained wood</option></select></div></div></div>
+<div class="mb-3"><label class="form-label" for="shutterSides">Shutters on</label><select class="form-select" id="shutterSides" name="shutterSides"><option value="front" selected>Front only</option><option value="all">All sides</option></select></div><h3>Porches</h3><div class="row g-3"><div class="col-6"><div class="mb-3"><label class="form-label" for="porch">Front porch</label><select class="form-select" id="porch" name="porch"><option value="stoop">Open stoop</option><option value="portico" selected>Portico</option><option value="front">Full front porch</option><option value="wrap">Wraparound</option></select></div></div><div class="col-6"><div class="mb-3"><label class="form-label" for="columns">Columns</label><select class="form-select" id="columns" name="columns"><option value="round" selected>Round</option><option value="square">Square</option><option value="tapered">Tapered on piers</option></select></div></div></div>
+<div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="porchRail" name="porchRail"><label class="form-check-label" for="porchRail">Porch railing</label></div>
+<div class="amen mb-2"><input class="form-check-input" type="checkbox" id="rearPorch" name="rearPorch"><label for="rearPorch">Covered rear porch</label><span class="cost" data-cost="rearPorch"></span></div></section>
+<section data-step="5" aria-label="Interior" hidden><h2 tabindex="-1">Interior and systems</h2><div class="mb-3"><label class="form-label" for="grade">Finish level</label><select class="form-select" id="grade" name="grade"><option value="value">Value</option><option value="standard" selected>Standard</option><option value="premium">Premium</option></select></div><div class="row g-3"><div class="col-6"><div class="mb-3"><label class="form-label" for="flooring">Flooring</label><select class="form-select" id="flooring" name="flooring"><option value="hardwood" selected>Hardwood</option><option value="tile">Tile</option><option value="carpet">Carpet</option><option value="laminate">Laminate</option><option value="vinyl">Vinyl plank</option></select></div></div><div class="col-6"><div class="mb-3"><label class="form-label" for="countertops">Countertops</label><select class="form-select" id="countertops" name="countertops"><option value="granite">Granite</option><option value="quartz" selected>Quartz</option><option value="marble">Marble</option><option value="butcher-block">Butcher block</option><option value="concrete">Concrete</option></select></div></div></div>
+<div class="row g-3"><div class="col-6"><div class="mb-3"><label class="form-label" for="electrical">Electrical service</label><select class="form-select" id="electrical" name="electrical"><option value="100">100 amp</option><option value="150">150 amp</option><option value="200" selected>200 amp</option><option value="400">400 amp</option></select></div></div><div class="col-6"><div class="mb-3"><label class="form-label" for="waterHeater">Water heater</label><select class="form-select" id="waterHeater" name="waterHeater"><option value="tank" selected>Tank</option><option value="tankless">Tankless</option><option value="heat-pump">Heat pump</option><option value="solar">Solar</option></select></div></div></div>
+<div class="mb-3"><label class="form-label" for="hvac">Heating and cooling</label><select class="form-select" id="hvac" name="hvac"><option value="central" selected>Central air and furnace</option><option value="heat-pump">Heat pump</option><option value="mini-split">Mini-splits</option><option value="radiant">Radiant floor</option></select></div></section>
+<section data-step="6" aria-label="Budget" hidden><h2 tabindex="-1">Budget</h2><div class="mb-3"><label class="form-label" for="target">Your target budget</label><div class="input-group"><span class="input-group-text">$</span><input class="form-control" type="number" id="target" name="target" min="0" step="5000" inputmode="numeric" placeholder="Optional"></div></div>
+<div id="verdict"></div><div id="stages"></div>
+<div class="row g-3"><div class="col-4"><label class="form-label" for="region">Local cost %</label><input class="form-control" type="number" id="region" name="region" value="100" min="50" max="250"></div><div class="col-4"><label class="form-label" for="profit">Builder %</label><input class="form-control" type="number" id="profit" name="profit" value="18" min="0" max="50"></div><div class="col-4"><label class="form-label" for="contingency">Contingency %</label><input class="form-control" type="number" id="contingency" name="contingency" value="10" min="0" max="50"></div></div>
+<p class="form-text">Local cost: 100 is the US average. Raise it for expensive areas.</p>
+<details><summary>Line items and unit rates</summary><p class="form-text">Change a rate to match a local quote.</p><div class="table-responsive"><table class="table table-sm small align-middle"><thead><tr><th>Item</th><th class="text-end">Quantity</th><th>Rate $</th><th class="text-end">Cost</th></tr></thead><tbody id="lines"></tbody></table></div><button type="button" class="btn btn-sm btn-outline-secondary" id="rates-reset">Restore default rates</button></details>
+<p class="small text-secondary mt-2">Planning estimate only. It excludes land, financing, sales tax and landscaping beyond the basics. Get builder bids before you commit.</p></section>
+<section data-step="7" aria-label="Finalize" hidden><h2 tabindex="-1">Finalize</h2><div id="draft"><p>Finalizing locks the design and issues the drawing set. You can unlock it later to make changes.</p>
+<div class="mb-3"><label class="form-label" for="pname">Project name</label><input class="form-control" id="pname" name="pname" value="Dream Home" maxlength="40"></div><div class="mb-3"><label class="form-label" for="paddr">Site address (optional)</label><input class="form-control" id="paddr" name="paddr" maxlength="60" autocomplete="street-address"></div>
+<button type="button" class="btn btn-primary w-100" id="finalize">Finalize and issue drawings</button></div>
+<div id="final" hidden><p id="issued" class="fw-semibold"></p><div class="d-grid gap-2 mb-3"><button type="button" class="btn btn-primary" id="x-pdf">Drawing set (PDF, 24 x 36)</button><button type="button" class="btn btn-outline-dark" id="x-csv">Budget (CSV)</button><button type="button" class="btn btn-outline-dark" id="x-ifc">BIM model (.ifc)</button><button type="button" class="btn btn-outline-dark" id="x-glb">Blender (.glb)</button><button type="button" class="btn btn-outline-dark" id="x-json">IFC as JSON (.json)</button></div>
+<h2>Sheets</h2><div id="sheets"></div><button type="button" class="btn btn-outline-secondary w-100 mt-3" id="unlock">Unlock and edit</button></div>
+<p id="saved" class="small text-secondary mt-2" role="status"></p><p class="small text-secondary">The drawings are a preliminary set marked not for construction. A licensed architect or engineer must complete, check and seal them before permit or building.</p></section>
+  </form>
+  <details id="markbox"><summary>Measurements and notes <span id="mark-n"></span></summary><p id="marks-empty" class="text-secondary small">None yet. Use Measure or Note above the model. Changing the design clears them.</p><ul id="marks"></ul><button type="button" id="clear" class="btn btn-sm btn-outline-secondary mb-3" hidden>Clear all</button></details></div>
+  <footer><button type="button" class="btn btn-outline-dark" id="back">Back</button><div id="total" aria-live="polite"></div><button type="button" class="btn btn-primary" id="next">Next</button></footer>
+</aside>
+</main>
+<script src="js/app.js"></script>
 </body>
 </html>

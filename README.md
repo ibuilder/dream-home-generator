@@ -1,96 +1,75 @@
 # Dream Home Generator
 
-A web-based application for designing and visualizing custom home designs with 3D modeling capabilities and IFC export functionality.
+Design a home in eight steps, see it in 3D and 2D as you go, track the budget, then finalize to issue a preliminary drawing set.
 
-## Overview
+## Run it
 
-Dream Home Generator allows users to create personalized home designs by specifying various parameters like square footage, number of bedrooms, exterior materials, and other features. The application then generates a 3D model that can be viewed, measured, annotated, and exported in formats compatible with BIM software and Blender.
+Open `index.html` in a browser. No server, build step or internet connection is needed.
 
-## Features
+## Steps
 
-- **Comprehensive Design Forms**: Customize your dream home with detailed specifications
-- **Real-time 3D Visualization**: View your design in an interactive Three.js viewer
-- **Measurement Tools**: Calculate distances within your 3D model
-- **Markup Tools**: Add annotations and notes to specific areas
-- **Multiple View Modes**: Switch between 3D perspective and floor plan views
-- **Export Capabilities**: Export your design as IFC-compatible JSON or Blender-ready files
+1. **Home**: size, style, stories, bedrooms, bathrooms
+2. **Amenities**: basement, extra rooms, patio, deck, pool, garage, smart home, each with its cost
+3. **Layout**: Classic, Open plan or Main-floor suite, plus house shape and left/right flip. Drag walls on the 2D plan to resize rooms
+4. **Site**: optional lot size, setbacks and coverage limit, with a check of the placed house
+5. **Facade**: ready-made looks, siding and color, second front material, roof, dormers, trim, windows, shutters, front door, porches
+6. **Interior**: finish level, flooring, countertops, electrical, water heater, HVAC
+7. **Budget**: target, stage totals, ways to cut, editable unit rates
+8. **Finalize**: locks the design and issues the drawings and exports
 
-## File Structure
+## File structure
 
 ```
 dream-home-generator/
-│
-├── index.html                 # Main HTML page
-│
-├── css/
-│   └── styles.css             # Custom styles for the application
-│
-├── js/
-│   ├── main.js                # Main JavaScript initialization
-│   ├── viewer.js              # Three.js viewer setup
-│   ├── house-builder.js       # House generation functions
-│   ├── measurement.js         # Measurement and markup tools
-│   ├── exporters.js           # IFC and Blender export functionality
-│   └── ifc-schema.js          # IFC schema definitions
-│
-└── README.md                  # Project documentation
+├── index.html               Page and form
+├── css/                     Bootstrap 5.3 and app styles
+├── js/app.js                Built bundle (do not edit; made from src/)
+├── src/
+│   ├── main.js              Steps, views, finalize and exports
+│   ├── house-builder.js     Form answers to layout, walls, fixtures, foundations
+│   ├── budget.js            Quantity takeoff, unit rates, amenity costs
+│   ├── drawings.js          Plans, elevations, section, schedules, sheet set
+│   ├── pen.js               Drawing list to SVG and PDF
+│   ├── scene-builder.js     Three.js meshes
+│   ├── viewer.js            3D, plan and walkthrough cameras
+│   ├── tools.js             Measure and note tools
+│   ├── ifc-exporter.js      IFC4 (.ifc) and ifcJSON writers
+│   ├── ifc-schema.js        IFC4 attribute order
+│   └── materials.js         Finishes, colours and textures
+├── LICENSE                  MIT
+├── package.json
+└── README.md
 ```
 
-## Technologies Used
+To change the code, edit `src/`, then run `npm install` once and `npm run build`.
 
-- **HTML5**: Structure and content
-- **CSS3**: Styling and layout
-- **Bootstrap 5**: UI components and responsive design
-- **JavaScript**: Core functionality and interactivity
-- **jQuery**: DOM manipulation and event handling
-- **Three.js**: 3D visualization and modeling
-- **OrbitControls**: Camera controls for 3D navigation
+## Moving walls
 
-## Getting Started
+Walls between rooms and the hall can move in one-inch steps. Rooms keep a minimum width, the stair does not move, and the hall moves on every level together because the stair and bearing walls line up. Living area stays fixed.
 
-1. Clone the repository or download the files
-2. Open `index.html` in a modern web browser
-3. Fill out the design forms with your preferences
-4. Click "Generate Dream Home" to create your 3D model
-5. Use the provided tools to explore, measure, and annotate your design
-6. Export the model in your preferred format
+## Lot check
 
-## IFC Export
+The lot is drawn as a rectangle from the numbers entered. It is not a survey, and it does not know local zoning rules.
 
-The IFC (Industry Foundation Classes) export creates a JSON file that follows the IFC schema structure. This allows for interoperability with Building Information Modeling (BIM) software. The exported file includes:
+## Budget basis
 
-- Building specifications
-- Structural components
-- Materials and finishes
-- Utilities information
-- Geometric data
+Quantities come from the model. Unit rates are planning allowances in `src/budget.js`, written for this app and not taken from a cost database. They are tuned so an average home lands near NAHB's 2024 Cost of Construction Survey average ($428,215), plus an assumed 8% to reach 2026. Builder overhead and profit (18%), contingency (10%), local cost and every rate can be changed in the app. Land, financing and sales tax are excluded.
 
-## Blender Export
+## Drawing set (24 x 36 PDF)
 
-The Blender export creates a JSON file compatible with Blender's import functionality. This allows users to further refine and render their designs in Blender. The exported file includes:
+Cover, site plan, foundation, floor and roof framing layouts, floor plans, roof plan, four elevations, building section, door/window/finish schedules, electrical plans, plumbing and mechanical plans.
 
-- Geometries
-- Materials
-- Object hierarchies
-- Transformation matrices
+**These are preliminary and marked not for construction.** Structural sizes, loads, soils, energy, code compliance and MEP design are not calculated. A licensed architect or engineer must complete, check and seal them before permit or building.
 
-## Extending the Application
+## Other exports
 
-You can extend this application by:
-
-1. Adding more home types and architectural styles
-2. Implementing additional export formats
-3. Creating more detailed interior layouts
-4. Adding furniture and fixtures
-5. Implementing lighting simulations
-6. Adding terrain and landscaping features
+| File | Use |
+|---|---|
+| `dream-home.ifc` | IFC4 for BIM tools, or Blender with the Bonsai add-on |
+| `dream-home.glb` | Blender: File > Import > glTF 2.0 |
+| `dream-home.ifc.json` | The same IFC data as JSON (draft ifcJSON format), for your own code |
+| `dream-home-budget.csv` | Line items for a spreadsheet |
 
 ## License
 
-This project is open source and available under the MIT License.
-
-## Acknowledgments
-
-- Three.js for the 3D rendering capabilities
-- Bootstrap for the responsive UI components
-- Font Awesome for the icon set
+MIT. See `LICENSE`.
